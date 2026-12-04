@@ -7,6 +7,7 @@ const dialIncrement = 5;
 const sessionKey = 'visual-timer-state';
 const dial = document.querySelector('.dial');
 const dialMarks = dial.querySelector('.dial-marks');
+const dialTooltip = dial.querySelector('.dial-tooltip');
 const remainingOutput = document.querySelector('#remaining');
 const status = document.querySelector('#status');
 const indicator = document.querySelector('#status-indicator');
@@ -74,7 +75,15 @@ function renderTime(animate = false) {
   dial.style.setProperty('--empty', `${360 * (1 - filledFraction)}deg`);
   const wholeSeconds = Math.ceil(remaining / 1000);
   const text = `${Math.floor(wholeSeconds / 60)} min ${wholeSeconds % 60} sec remaining`;
-  if (remainingOutput.textContent !== text) remainingOutput.textContent = text;
+  if (remainingOutput.textContent === text) return;
+
+  remainingOutput.textContent = text;
+  const hours = Math.floor(wholeSeconds / 3600);
+  const minutesPart = Math.floor(wholeSeconds / 60) % 60;
+  const secondsPart = wholeSeconds % 60;
+  dialTooltip.textContent = [hours, minutesPart, secondsPart]
+    .map((part) => String(part).padStart(2, '0'))
+    .join(':');
 }
 
 function saveTimer() {
@@ -261,7 +270,13 @@ document.addEventListener('click', (event) => {
   }
 });
 
+dial.addEventListener('pointerenter', () => dial.classList.remove('tooltip-dismissed'));
+dial.addEventListener('focus', () => dial.classList.remove('tooltip-dismissed'));
+
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && dial.matches(':hover, :focus-visible')) {
+    dial.classList.add('tooltip-dismissed');
+  }
   if (event.key === 'Escape' && !infoNote.hidden) {
     if (document.activeElement === infoNote) infoButton.focus();
     infoPinned = false;

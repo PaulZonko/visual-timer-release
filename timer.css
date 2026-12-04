@@ -76,6 +76,25 @@ body {
   border-radius: 50%;
   background: conic-gradient(from 0deg, transparent 0 var(--empty, 240deg), var(--accent) var(--empty, 240deg) 360deg);
 }
+.dial-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: .3rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #253447;
+  color: #f6f8ff;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.dial:focus-visible:not(.tooltip-dismissed) .dial-tooltip { visibility: visible; }
+@media (hover: hover) {
+  .dial:hover:not(.tooltip-dismissed) .dial-tooltip { visibility: visible; }
+}
 .tick, .number { position: absolute; transform: translate(-50%, -50%); }
 .tick { width: 1.19%; aspect-ratio: 1; border-radius: 50%; background: #cad8f3; }
 .tick.major { width: 2.29%; background: #fff; }
@@ -146,7 +165,7 @@ button, input {
 input { width: 100%; }
 button { cursor: pointer; font-weight: 650; }
 button:hover { background: #3d5269; }
-button:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+button:focus-visible, input:focus-visible, .dial:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .quiet-button {
   background: transparent;
   border-color: transparent;

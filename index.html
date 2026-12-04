@@ -12,9 +12,10 @@
   <main class="timer" aria-label="Visual timer">
     <div class="clock-panel">
       <div class="face">
-        <div class="dial" aria-hidden="true">
-          <div class="wedge"></div>
-          <div class="dial-marks"></div>
+        <div class="dial" role="group" aria-label="Visual countdown" aria-describedby="remaining" tabindex="0">
+          <div class="wedge" aria-hidden="true"></div>
+          <div class="dial-marks" aria-hidden="true"></div>
+          <span class="dial-tooltip" aria-hidden="true"></span>
         </div>
         <output id="remaining" class="sr-only" role="timer" aria-live="off"></output>
       </div>
