@@ -79,7 +79,7 @@ body {
 .tick, .number { position: absolute; transform: translate(-50%, -50%); }
 .tick { width: 1.19%; aspect-ratio: 1; border-radius: 50%; background: #cad8f3; }
 .tick.major { width: 2.29%; background: #fff; }
-.number { font-size: .9rem; font-size: 4.29cqi; font-weight: 750; }
+.number { font-size: .9rem; font-size: 4.29cqi; font-weight: 750; white-space: nowrap; }
 .control-row, .current-status, .timer-buttons, .presets {
   display: flex;
   align-items: center;

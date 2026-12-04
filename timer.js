@@ -35,19 +35,36 @@ function addMark(angle, radius, className, label = '') {
   dialMarks.append(mark);
 }
 
+function scaleLabel(mark) {
+  if (scaleMinutes <= minutesPerHour) return String(mark);
+
+  const hours = Math.floor(mark / minutesPerHour);
+  const minutesLeft = mark % minutesPerHour;
+  if (hours === 0) return `${minutesLeft}m`;
+  if (minutesLeft === 0) return `${hours}h`;
+  return `${hours}h ${minutesLeft}m`;
+}
+
+function scaleSpacing() {
+  if (scaleMinutes <= minutesPerHour) return { tickStep: 1, labelStep: 5 };
+  if (scaleMinutes <= 90) return { tickStep: 5, labelStep: 15 };
+  if (scaleMinutes <= 180) return { tickStep: 10, labelStep: 30 };
+  if (scaleMinutes <= 480) return { tickStep: 15, labelStep: 60 };
+  return { tickStep: 30, labelStep: 120 };
+}
+
 function renderScale() {
   dialMarks.replaceChildren();
-  const tickStep = Math.ceil(scaleMinutes / minutesPerHour);
-  const labelStep = tickStep * dialIncrement;
+  const { tickStep, labelStep } = scaleSpacing();
 
   addMark(0, 50, 'tick major');
-  addMark(0, 56, 'number', scaleMinutes);
+  addMark(0, 56, 'number', scaleLabel(scaleMinutes));
 
-  for (let mark = tickStep; mark < scaleMinutes; mark += tickStep) {
+  for (let mark = tickStep; mark <= scaleMinutes - tickStep / 2; mark += tickStep) {
     const angle = mark * 2 * Math.PI / scaleMinutes;
     const labelled = mark % labelStep === 0 && scaleMinutes - mark >= labelStep / 2;
     addMark(angle, 50, labelled ? 'tick major' : 'tick');
-    if (labelled) addMark(angle, 56, 'number', mark);
+    if (labelled) addMark(angle, 56, 'number', scaleLabel(mark));
   }
 }
 
