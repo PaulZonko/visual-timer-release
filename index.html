@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Visual timer</title>
+  <link rel="stylesheet" href="timer.css">
+  <script src="timer.js" defer></script>
+</head>
+<body>
+  <main class="timer" aria-label="Visual timer">
+    <div class="clock-panel">
+      <div class="face">
+        <div class="dial" aria-hidden="true">
+          <div class="wedge"></div>
+          <div class="dial-marks"></div>
+        </div>
+        <output id="remaining" class="sr-only" role="timer" aria-live="off"></output>
+      </div>
+      <div id="announcement" class="sr-only" role="status"></div>
+      <div class="control-row">
+        <div class="current-status">
+          <span id="status-indicator" class="status-indicator" role="img" aria-label="Ready" title="Ready" data-state="ready"></span>
+          <span id="status" aria-hidden="true">Ready</span>
+        </div>
+        <div class="timer-buttons">
+          <button type="button" id="start" class="quiet-button icon-button" aria-label="Start" title="Start"><span class="play-pause-icon" aria-hidden="true"></span></button>
+          <button type="button" id="reset" class="quiet-button icon-button" aria-label="Reset" title="Reset"><span class="reset-icon" aria-hidden="true">&#8634;</span></button>
+          <button type="button" id="view-switch" class="quiet-button icon-button" aria-controls="duration" aria-expanded="true" aria-label="Clock only" title="Clock only"><span class="view-icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <form id="duration">
+      <fieldset>
+        <legend>Set duration</legend>
+        <div class="fields">
+          <label>Minutes<input id="minutes" type="number" inputmode="numeric" min="0" max="1440" step="1" value="20" required></label>
+          <span class="separator" aria-hidden="true">:</span>
+          <label>Seconds<input id="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" required></label>
+          <button type="submit">Apply duration</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </fieldset>
+      <div class="presets" role="group" aria-label="Quick set">
+        <span>Quick set</span>
+        <button type="button" data-minutes="5">5 min</button>
+        <button type="button" data-minutes="15">15 min</button>
+        <button type="button" data-minutes="25">25 min</button>
+        <button type="button" data-minutes="45">45 min</button>
+        <button type="button" data-minutes="60">60 min</button>
+        <button type="button" data-minutes="90">90 min</button>
+      </div>
+    </form>
+  </main>
+  <div class="page-info">
+    <button type="button" id="info-button" class="quiet-button" aria-label="About this timer" aria-controls="info-note" aria-expanded="false"><span aria-hidden="true">i</span></button>
+    <aside id="info-note" aria-labelledby="info-heading" tabindex="0" hidden>
+      <h2 id="info-heading">About</h2>
+      <p>I made this because I wanted a simple visual timer I could use whilst working, without all the noise and clutter of existing online alternatives.</p>
+      <p>It's free. There are no accounts, no adverts and no productivity targets.</p>
+      <p>Just a little tool to make time visible.</p>
+      <p><strong>Made for myself. Shared with everyone.</strong></p>
+      <hr>
+      <h2>A small note</h2>
+      <p>This timer is provided as-is for everyday use, without guarantees of accuracy or availability. Please don't rely on it for medical, emergency or safety-critical purposes.</p>
+    </aside>
+  </div>
+</body>
+</html>
